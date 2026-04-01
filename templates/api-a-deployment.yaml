@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Values.apiA.name }}
+spec:
+  replicas: {{ .Values.apiA.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ .Values.apiA.name }}
+  template:
+    metadata:
+      labels:
+        app: {{ .Values.apiA.name }}
+    spec:
+      containers:
+        - name: {{ .Values.apiA.name }}
+          image: {{ .Values.apiA.image }}
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: {{ .Values.apiA.containerPort }}
+          command: ["uvicorn"]
+          args: ["app:app", "--host", "0.0.0.0", "--port", "{{ .Values.apiA.containerPort }}"]
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.apiA.containerPort }}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.apiA.containerPort }}
+            initialDelaySeconds: 10
+            periodSeconds: 20

@@ -1,0 +1,16 @@
+namespace: default
+
+apiA:
+  name: api-a
+  image: api-a:latest
+  replicaCount: 1
+  containerPort: 8000
+  servicePort: 80
+
+apiB:
+  name: api-b
+  image: api-b:latest
+  replicaCount: 1
+  containerPort: 8000
+  servicePort: 80
+  apiAUrl: "http://api-a:80"
